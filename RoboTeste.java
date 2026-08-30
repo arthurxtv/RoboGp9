@@ -34,6 +34,10 @@ public class RoboTeste extends AdvancedRobot
 	 * onScannedRobot: What to do when you see another robot
 	 */
 	public void onScannedRobot(ScannedRobotEvent e) {
+		//Double x_ = e.getBearing()+e.getDistance();
+		InfoInimigo inimigo = new InfoInimigo(e.getName(), e.getDistance(), e.getBearing(), e.getEnergy(), e.getHeading(), null, null, e.getVelocity(), e.getTime());
+
+		System.out.println(inimigo);
 		// Replace the next line with any behavior you would like
 		fire(1);
 	}
