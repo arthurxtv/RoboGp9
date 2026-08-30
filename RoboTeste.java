@@ -1,4 +1,5 @@
 package RoboGp9;
+
 import robocode.*;
 //import java.awt.Color;
 
@@ -7,8 +8,8 @@ import robocode.*;
 /**
  * RoboTeste - a robot by (your name here)
  */
-public class RoboTeste extends AdvancedRobot
-{
+public class RoboTeste extends AdvancedRobot {
+	RastreadorInimigo rInimigo = new RastreadorInimigo();
 	/**
 	 * run: RoboTeste's default behavior
 	 */
@@ -21,7 +22,7 @@ public class RoboTeste extends AdvancedRobot
 		// setColors(Color.red,Color.blue,Color.green); // body,gun,radar
 
 		// Robot main loop
-		while(true) {
+		while (true) {
 			// Replace the next 4 lines with any behavior you would like
 			ahead(100);
 			turnGunRight(360);
@@ -33,11 +34,10 @@ public class RoboTeste extends AdvancedRobot
 	/**
 	 * onScannedRobot: What to do when you see another robot
 	 */
+	
 	public void onScannedRobot(ScannedRobotEvent e) {
-		//Double x_ = e.getBearing()+e.getDistance();
-		InfoInimigo inimigo = new InfoInimigo(e.getName(), e.getDistance(), e.getBearing(), e.getEnergy(), e.getHeading(), null, null, e.getVelocity(), e.getTime());
-
-		System.out.println(inimigo);
+		rInimigo.atualizar(e, this);
+		System.out.println(rInimigo.toString());
 		// Replace the next line with any behavior you would like
 		fire(1);
 	}
@@ -49,12 +49,12 @@ public class RoboTeste extends AdvancedRobot
 		// Replace the next line with any behavior you would like
 		back(10);
 	}
-	
+
 	/**
 	 * onHitWall: What to do when you hit a wall
 	 */
 	public void onHitWall(HitWallEvent e) {
 		// Replace the next line with any behavior you would like
 		back(20);
-	}	
+	}
 }
