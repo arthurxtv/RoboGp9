@@ -28,4 +28,14 @@ public class RastreadorInimigo {
         return "RastreadorInimigo [inimigos=" + inimigos + "]";
     }
 
+    public InfoInimigo getInimigo(String nomeInimigo) {
+        InfoInimigo infoInimigo = inimigos.get(nomeInimigo);
+        if (infoInimigo == null) {
+            return null;
+        }
+        return infoInimigo;
+    }
+
+    /*public void getInimigoMaisProximo (){
+    }*/
 }
