@@ -36,6 +36,13 @@ public class RastreadorInimigo {
         return infoInimigo;
     }
 
-    /*public void getInimigoMaisProximo (){
-    }*/
+    public InfoInimigo getInimigoMaisProximo() {
+        InfoInimigo inimigoMaisProximo = null;
+        for (InfoInimigo ini : inimigos.values()) {
+            if (inimigoMaisProximo == null || ini.getDistancia() < inimigoMaisProximo.getDistancia()) {
+                inimigoMaisProximo = ini;
+            }
+        }
+        return inimigoMaisProximo;
+    }
 }
