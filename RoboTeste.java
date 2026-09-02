@@ -9,6 +9,8 @@ import robocode.*;
  * RoboTeste - a robot by (your name here)
  */
 public class RoboTeste extends AdvancedRobot {
+	//RoboTeste roboTeste;
+	//Arena arena = new Arena(roboTeste);
 	RastreadorInimigo rInimigo = new RastreadorInimigo();
 	/**
 	 * run: RoboTeste's default behavior
