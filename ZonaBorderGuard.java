@@ -24,4 +24,15 @@ public class ZonaBorderGuard {
         return (x < limiteEsquerdo || x > limiteDireito || y < limiteBaixo || y > limiteCima);
 
     }
+
+    public double posicaoSegura(double x, double y) {
+        if (tamanhoborda == 0) {
+            tamanhoborda = 50;
+        }
+
+        Double limiteEsquerdo = tamanhoborda;
+        Double limiteDireito = arena.larguraArena() - tamanhoborda;
+        Double limiteCima = arena.alturaArena() - tamanhoborda;
+        Double limiteBaixo = tamanhoborda;
+    }
 }
