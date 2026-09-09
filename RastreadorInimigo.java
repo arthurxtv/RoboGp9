@@ -45,4 +45,13 @@ public class RastreadorInimigo {
         }
         return inimigoMaisProximo;
     }
+
+    public boolean detectarRoboAlisson(){
+        if(getInimigo("lp2.alisson") != null){
+            return true;
+        }
+        else{
+            return false;
+        }
+    }
 }
