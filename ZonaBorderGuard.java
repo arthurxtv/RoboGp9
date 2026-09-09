@@ -1,5 +1,7 @@
 package RoboGp9;
 
+import sampleteam.Point;
+
 public class ZonaBorderGuard {
     private RoboTeste roboTeste;
     private Arena arena;
@@ -25,7 +27,7 @@ public class ZonaBorderGuard {
 
     }
 
-    public double posicaoSegura(double x, double y) {
+    public Point2D.Double posicaoSegura(double x, double y) {
         if (tamanhoborda == 0) {
             tamanhoborda = 50;
         }
@@ -34,5 +36,24 @@ public class ZonaBorderGuard {
         Double limiteDireito = arena.larguraArena() - tamanhoborda;
         Double limiteCima = arena.alturaArena() - tamanhoborda;
         Double limiteBaixo = tamanhoborda;
+
+        Double posicaoXsegura = x; 
+        Double posicaoYsegura = y;
+
+        if(x < limiteEsquerdo){
+            posicaoXsegura = limiteEsquerdo;
+        }
+        else if(x > limiteDireito){
+            posicaoXsegura = limiteDireito;
+        }
+
+        if(y < limiteBaixo){
+            posicaoYsegura = limiteBaixo;
+        }
+        else if(y > limiteCima){
+            posicaoYsegura = limiteCima;
+        }
+
+        return new Point2D.Double(posicaoXsegura,posicaoYsegura);
     }
 }
