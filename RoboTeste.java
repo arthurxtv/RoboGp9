@@ -40,6 +40,7 @@ public class RoboTeste extends AdvancedRobot {
 	public void onScannedRobot(ScannedRobotEvent e) {
 		rInimigo.atualizar(e, this);
 		System.out.println(rInimigo.toString());
+		System.out.println("achou? " + rInimigo.detectarRoboAlisson());
 		// Replace the next line with any behavior you would like
 		fire(1);
 	}
