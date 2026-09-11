@@ -9,9 +9,9 @@ import robocode.*;
  * RoboTeste - a robot by (your name here)
  */
 public class RoboTeste extends AdvancedRobot {
-	//RoboTeste roboTeste;
-	//Arena arena = new Arena(roboTeste);
+	Arena arena = new Arena(this);
 	RastreadorInimigo rInimigo = new RastreadorInimigo();
+
 	/**
 	 * run: RoboTeste's default behavior
 	 */
@@ -25,18 +25,21 @@ public class RoboTeste extends AdvancedRobot {
 
 		// Robot main loop
 		while (true) {
-			// Replace the next 4 lines with any behavior you would like
 			ahead(100);
 			turnGunRight(360);
-			back(100);
-			turnGunRight(360);
+			// Replace the next 4 lines with any behavior you would like
+			if (rInimigo.detectarRoboAlisson()) {
+				Double paredeMaisproxima = arena.paredeMaisProxima();
+				setAhead(paredeMaisproxima);
+			}
+			execute();
 		}
 	}
 
 	/**
 	 * onScannedRobot: What to do when you see another robot
 	 */
-	
+
 	public void onScannedRobot(ScannedRobotEvent e) {
 		rInimigo.atualizar(e, this);
 		System.out.println(rInimigo.toString());
