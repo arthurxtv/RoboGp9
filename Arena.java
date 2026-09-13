@@ -51,6 +51,6 @@ public class Arena {
             angulo = 0.00;
         }
 
-        return new InfoParede(distanciaMinima, angulo);
+        return new InfoParede(angulo, distanciaMinima);
     }
 }

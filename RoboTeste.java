@@ -27,7 +27,7 @@ public class RoboTeste extends AdvancedRobot {
 
 		// Robot main loop
 		while (true) {
-			turnGunRight(360);
+			setTurnRadarRight(360);
 			if (rInimigo.detectarRoboAlisson()) {
 				InfoParede parede = arena.paredeMaisProxima();
 				double anguloRelativo = Utils.normalRelativeAngleDegrees(parede.getAngulo() - getHeading());
