@@ -26,15 +26,31 @@ public class Arena {
         return Centro;
     }
 
-    public Double paredeMaisProxima() {
-        Double x = roboTeste.getX();
-        Double y = roboTeste.getY();
-        Double direita = larguraArena() - x;
-        Double cima = alturaArena() - y;
+    public InfoParede paredeMaisProxima() {
+        double x = roboTeste.getX();
+        double y = roboTeste.getY();
+        double direita = larguraArena() - x;
+        double cima = alturaArena() - y;
 
-        Double horizontal = Math.min(x, direita);
-        Double vertical = Math.min(y, cima);
+        double horizontal = Math.min(x, direita);
+        double vertical = Math.min(y, cima);
 
-        return Math.min(horizontal, vertical);
+        double distanciaMinima = Math.min(horizontal, vertical);
+        System.out.println(distanciaMinima);
+
+        double angulo;
+        if (distanciaMinima == x) {
+            angulo = 270.00;
+        }
+        else if (distanciaMinima == direita) {
+            angulo = 90.00;
+        }
+        else if  (distanciaMinima == y) {
+            angulo = 180.00;
+        } else {
+            angulo = 0.00;
+        }
+
+        return new InfoParede(distanciaMinima, angulo);
     }
 }

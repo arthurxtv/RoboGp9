@@ -1,5 +1,7 @@
 package RoboGp9;
 
+import robocode.util.Utils;
+
 import robocode.*;
 //import java.awt.Color;
 
@@ -25,12 +27,12 @@ public class RoboTeste extends AdvancedRobot {
 
 		// Robot main loop
 		while (true) {
-			ahead(100);
 			turnGunRight(360);
-			// Replace the next 4 lines with any behavior you would like
 			if (rInimigo.detectarRoboAlisson()) {
-				Double paredeMaisproxima = arena.paredeMaisProxima();
-				setAhead(paredeMaisproxima);
+				InfoParede parede = arena.paredeMaisProxima();
+				double anguloRelativo = Utils.normalRelativeAngleDegrees(parede.getAngulo() - getHeading());
+				setTurnRight(anguloRelativo);
+				setAhead(parede.getDistancia());
 			}
 			execute();
 		}
