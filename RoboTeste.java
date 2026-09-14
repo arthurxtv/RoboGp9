@@ -13,6 +13,7 @@ import robocode.*;
 public class RoboTeste extends AdvancedRobot {
 	Arena arena = new Arena(this);
 	RastreadorInimigo rInimigo = new RastreadorInimigo();
+	ZonaBorderGuard zona = new ZonaBorderGuard(this, arena, getSentryBorderSize());
 
 	/**
 	 * run: RoboTeste's default behavior
@@ -28,6 +29,13 @@ public class RoboTeste extends AdvancedRobot {
 		// Robot main loop
 		while (true) {
 			setTurnRadarRight(360);
+			boolean dentroDaZona = zona.verificar(getX(), getY());
+			System.out.println("esta na zona do border guard? " + dentroDaZona);
+			
+			if (dentroDaZona) {
+				Point2D.Double destino = zona.posicaoSegura(getX(), getY());
+				System.out.println("Posição segura calculada: " + destino);
+			}
 			if (rInimigo.detectarRoboAlisson()) {
 				InfoParede parede = arena.paredeMaisProxima();
 				double anguloRelativo = Utils.normalRelativeAngleDegrees(parede.getAngulo() - getHeading());
