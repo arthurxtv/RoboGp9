@@ -1,6 +1,5 @@
 package RoboGp9;
-
-import sampleteam.Point;
+import java.awt.geom.Point2D;
 
 public class ZonaBorderGuard {
     private RoboTeste roboTeste;

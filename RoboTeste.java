@@ -1,6 +1,8 @@
 package RoboGp9;
 
 import robocode.util.Utils;
+import java.awt.geom.Point2D;
+import java.lang.foreign.Arena;
 
 import robocode.*;
 //import java.awt.Color;
@@ -11,7 +13,7 @@ import robocode.*;
  * RoboTeste - a robot by (your name here)
  */
 public class RoboTeste extends AdvancedRobot {
-	Arena arena = new Arena(this);
+	RoboGp9.Arena arena = new RoboGp9.Arena(this);
 	RastreadorInimigo rInimigo = new RastreadorInimigo();
 	ZonaBorderGuard zona = new ZonaBorderGuard(this, arena, getSentryBorderSize());
 
@@ -33,9 +35,15 @@ public class RoboTeste extends AdvancedRobot {
 			System.out.println("esta na zona do border guard? " + dentroDaZona);
 
 			if (dentroDaZona) {
-				Point2D.Double destino = zona.posicaoSegura(getX(), getY());
-				System.out.println("Posição segura calculada: " + destino);
+			Point2D.Double destino = zona.posicaoSegura(getX(), getY());
+			double anguloAteDestino = Math.toDegrees(Math.atan2(destino.x - getX(), destino.y - getY()));
+			double anguloRelativo = Utils.normalRelativeAngleDegrees(anguloAteDestino - getHeading());
+			double distanciaAteDestino = Math.hypot(destino.x - getX(), destino.y - getY());
+
+			setTurnRight(anguloRelativo);
+			setAhead(distanciaAteDestino);
 			}
+
 			if (rInimigo.detectarRoboAlisson()) {
 				InfoParede parede = arena.paredeMaisProxima();
 				double anguloRelativo = Utils.normalRelativeAngleDegrees(parede.getAngulo() - getHeading());
@@ -71,6 +79,6 @@ public class RoboTeste extends AdvancedRobot {
 	 */
 	public void onHitWall(HitWallEvent e) {
 		// Replace the next line with any behavior you would like
-		back(20);
+		setback(20);
 	}
 }
