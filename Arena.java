@@ -41,11 +41,9 @@ public class Arena {
         double angulo;
         if (distanciaMinima == x) {
             angulo = 270.00;
-        }
-        else if (distanciaMinima == direita) {
+        } else if (distanciaMinima == direita) {
             angulo = 90.00;
-        }
-        else if  (distanciaMinima == y) {
+        } else if (distanciaMinima == y) {
             angulo = 180.00;
         } else {
             angulo = 0.00;
@@ -53,4 +51,10 @@ public class Arena {
 
         return new InfoParede(angulo, distanciaMinima);
     }
+
+    @Override
+    public String toString() {
+        return "Arena [largura=" + larguraArena() + "altura=" + alturaArena() + "]";
+    }
+
 }

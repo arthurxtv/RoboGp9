@@ -31,7 +31,7 @@ public class RoboTeste extends AdvancedRobot {
 			setTurnRadarRight(360);
 			boolean dentroDaZona = zona.verificar(getX(), getY());
 			System.out.println("esta na zona do border guard? " + dentroDaZona);
-			
+
 			if (dentroDaZona) {
 				Point2D.Double destino = zona.posicaoSegura(getX(), getY());
 				System.out.println("Posição segura calculada: " + destino);
@@ -52,8 +52,8 @@ public class RoboTeste extends AdvancedRobot {
 
 	public void onScannedRobot(ScannedRobotEvent e) {
 		rInimigo.atualizar(e, this);
-		System.out.println(rInimigo.toString());
-		System.out.println("achou? " + rInimigo.detectarRoboAlisson());
+		// System.out.println(rInimigo.toString());
+		// System.out.println("achou? " + rInimigo.detectarRoboAlisson());
 		// Replace the next line with any behavior you would like
 		fire(1);
 	}

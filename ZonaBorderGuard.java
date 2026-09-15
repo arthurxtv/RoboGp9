@@ -37,23 +37,27 @@ public class ZonaBorderGuard {
         Double limiteCima = arena.alturaArena() - tamanhoborda;
         Double limiteBaixo = tamanhoborda;
 
-        Double posicaoXsegura = x; 
+        Double posicaoXsegura = x;
         Double posicaoYsegura = y;
 
-        if(x < limiteEsquerdo){
+        if (x < limiteEsquerdo) {
             posicaoXsegura = limiteEsquerdo;
-        }
-        else if(x > limiteDireito){
+        } else if (x > limiteDireito) {
             posicaoXsegura = limiteDireito;
         }
 
-        if(y < limiteBaixo){
+        if (y < limiteBaixo) {
             posicaoYsegura = limiteBaixo;
-        }
-        else if(y > limiteCima){
+        } else if (y > limiteCima) {
             posicaoYsegura = limiteCima;
         }
 
-        return new Point2D.Double(posicaoXsegura,posicaoYsegura);
+        return new Point2D.Double(posicaoXsegura, posicaoYsegura);
     }
+
+    @Override
+    public String toString() {
+        return "ZonaBorderGuard [tamanhoborda=" + tamanhoborda + "]";
+    }
+
 }
