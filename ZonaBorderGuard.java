@@ -26,6 +26,20 @@ public class ZonaBorderGuard {
 
     }
 
+    public boolean verificar(double x, double y, double margemExtra) { // funciona como uma margem de segurança extra, para o robo não entrar na zona vermelha, pois isso sobrecarreguei o método já existente. (estava dando pau e ele estava entrando na zona :(   ))
+    if (tamanhoborda == 0) {
+        tamanhoborda = 50;
+    }
+
+    Double limiteEsquerdo = tamanhoborda + margemExtra;
+    Double limiteDireito = arena.larguraArena() - tamanhoborda - margemExtra;
+    Double limiteCima = arena.alturaArena() - tamanhoborda - margemExtra;
+    Double limiteBaixo = tamanhoborda + margemExtra;
+
+    return (x < limiteEsquerdo || x > limiteDireito || y < limiteBaixo || y > limiteCima);
+
+    }
+
     public Point2D.Double posicaoSegura(double x, double y) {
         if (tamanhoborda == 0) {
             tamanhoborda = 50;

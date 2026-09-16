@@ -31,7 +31,7 @@ public class RoboTeste extends AdvancedRobot {
 		// Robot main loop
 		while (true) {
 			setTurnRadarRight(360);
-			boolean dentroDaZona = zona.verificar(getX(), getY());
+			boolean dentroDaZona = zona.verificar(getX(), getY(), 30); //aqui está passando a margem extra como parâmetro agora
 			System.out.println("esta na zona do border guard? " + dentroDaZona);
 
 			if (dentroDaZona) {
@@ -79,6 +79,6 @@ public class RoboTeste extends AdvancedRobot {
 	 */
 	public void onHitWall(HitWallEvent e) {
 		// Replace the next line with any behavior you would like
-		setback(20);
+		setBack(20);
 	}
 }
