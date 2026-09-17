@@ -11,21 +11,7 @@ public class ZonaBorderGuard {
         this.arena = arena;
         this.tamanhoborda = tamanhoborda;
     }
-
-    public boolean verificar(double x, double y) {
-        if (tamanhoborda == 0) {
-            tamanhoborda = 50;
-        }
-
-        Double limiteEsquerdo = tamanhoborda;
-        Double limiteDireito = arena.larguraArena() - tamanhoborda;
-        Double limiteCima = arena.alturaArena() - tamanhoborda;
-        Double limiteBaixo = tamanhoborda;
-
-        return (x < limiteEsquerdo || x > limiteDireito || y < limiteBaixo || y > limiteCima);
-
-    }
-
+    
     public boolean verificar(double x, double y, double margemExtra) { // funciona como uma margem de segurança extra, para o robo não entrar na zona vermelha, pois isso sobrecarreguei o método já existente. (estava dando pau e ele estava entrando na zona :(   ))
     if (tamanhoborda == 0) {
         tamanhoborda = 50;

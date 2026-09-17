@@ -7,7 +7,8 @@ import robocode.*;
 public class RoboTeste extends AdvancedRobot {
 	RoboGp9.Arena arena = new RoboGp9.Arena(this);
 	RastreadorInimigo rInimigo = new RastreadorInimigo();
-	ZonaBorderGuard zona; 
+	ZonaBorderGuard zona;
+	int canto_atual = 0;
 
 	EstrategiaMovimento estrategiaMovimento = new MovimentoOrbital();
 	EstrategiaMira estrategiaMira = new MiraRadarTravado();
@@ -35,12 +36,32 @@ public class RoboTeste extends AdvancedRobot {
 					estrategiaMira.executar(this, alvo);
 				}
 			}
-
 			if (rInimigo.detectarRoboAlisson()) {
+				double largura = arena.larguraArena();
+				double altura = arena.alturaArena();
 				InfoParede parede = arena.paredeMaisProxima();
 				double anguloRelativo = Utils.normalRelativeAngleDegrees(parede.getAngulo() - getHeading());
 				setTurnRight(anguloRelativo);
 				setAhead(parede.getDistancia());
+				Point2D.Double[] cantos = new Point2D.Double[] {
+						new Point2D.Double(30, 30), // 30 é a margem
+						new Point2D.Double(largura - 30, 30),
+						new Point2D.Double(largura - 30, altura - 30),
+						new Point2D.Double(30, altura - 30),
+				};
+				Point2D.Double destDouble = cantos[canto_atual];
+				double deltaX = destDouble.x - getX();
+				double deltaY = destDouble.y - getY();
+				double distancia = Math.hypot(deltaX, deltaY);
+
+				if (distancia < 25) { // o 25 é só de exemplo mesmo
+					canto_atual = (canto_atual + 1) % 4;
+				} else {
+					double anguloAteDestino = Math.toDegrees(Math.atan2(deltaX, deltaY));
+					double anguloRelativo_ = Utils.normalRelativeAngleDegrees(anguloAteDestino - getHeading());
+					setTurnRight(anguloRelativo_);
+					setAhead(distancia);
+				}
 			}
 
 			execute();
