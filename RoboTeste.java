@@ -22,11 +22,10 @@ public class RoboTeste extends AdvancedRobot {
 			boolean dentroDaZona = zona.verificar(getX(), getY(), 30);
 
 			if (dentroDaZona) {
-				Point2D.Double destino = zona.posicaoSegura(getX(), getY());
+				Point2D.Double destino = zona.posicaoSegura(getX(), getY(), 30);
 				double anguloAteDestino = Math.toDegrees(Math.atan2(destino.x - getX(), destino.y - getY()));
 				double anguloRelativo = Utils.normalRelativeAngleDegrees(anguloAteDestino - getHeading());
 				double distanciaAteDestino = Math.hypot(destino.x - getX(), destino.y - getY());
-
 				setTurnRight(anguloRelativo);
 				setAhead(distanciaAteDestino);
 			} else {
@@ -44,7 +43,7 @@ public class RoboTeste extends AdvancedRobot {
 				setTurnRight(anguloRelativo);
 				setAhead(parede.getDistancia());
 				Point2D.Double[] cantos = new Point2D.Double[] {
-						new Point2D.Double(30, 30), // 30 é a margem
+						new Point2D.Double(30, 30),
 						new Point2D.Double(largura - 30, 30),
 						new Point2D.Double(largura - 30, altura - 30),
 						new Point2D.Double(30, altura - 30),
@@ -54,7 +53,7 @@ public class RoboTeste extends AdvancedRobot {
 				double deltaY = destDouble.y - getY();
 				double distancia = Math.hypot(deltaX, deltaY);
 
-				if (distancia < 25) { // o 25 é só de exemplo mesmo
+				if (distancia < 25) {
 					canto_atual = (canto_atual + 1) % 4;
 				} else {
 					double anguloAteDestino = Math.toDegrees(Math.atan2(deltaX, deltaY));
