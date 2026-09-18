@@ -58,6 +58,7 @@ public class RoboTeste extends AdvancedRobot {
 				}
 			} else if (rInimigo.detectarRoboAlisson() && !indoPraParede && voltaCompleta) {
 				moverAte(arena.centroArena().getX(), arena.centroArena().getY());
+				InfoInimigo detectouAlisson = rInimigo.getInimigo("lp2.alisson");
 			}
 
 			// estrategias
