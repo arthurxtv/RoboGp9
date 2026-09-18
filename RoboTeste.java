@@ -9,6 +9,7 @@ public class RoboTeste extends AdvancedRobot {
 	RastreadorInimigo rInimigo = new RastreadorInimigo();
 	ZonaBorderGuard zona;
 	int canto_atual = 0;
+	boolean indoPraParede = true;
 
 	EstrategiaMovimento estrategiaMovimento = new MovimentoOrbital();
 	EstrategiaMira estrategiaMira = new MiraRadarTravado();
@@ -16,55 +17,60 @@ public class RoboTeste extends AdvancedRobot {
 	public void run() {
 
 		zona = new ZonaBorderGuard(this, arena, getSentryBorderSize());
-
 		while (true) {
 			setTurnRadarRight(360);
 			boolean dentroDaZona = zona.verificar(getX(), getY(), 30);
 
 			if (dentroDaZona) {
 				Point2D.Double destino = zona.posicaoSegura(getX(), getY(), 30);
-				double anguloAteDestino = Math.toDegrees(Math.atan2(destino.x - getX(), destino.y - getY()));
-				double anguloRelativo = Utils.normalRelativeAngleDegrees(anguloAteDestino - getHeading());
-				double distanciaAteDestino = Math.hypot(destino.x - getX(), destino.y - getY());
-				setTurnRight(anguloRelativo);
-				setAhead(distanciaAteDestino);
-			} else {
-				InfoInimigo alvo = rInimigo.getInimigoMaisProximo();
-				if (alvo != null) {
+				moverAte(destino.x, destino.y);
+
+			} else if (rInimigo.detectarRoboAlisson() && indoPraParede == true) {
+				InfoParede parede = arena.paredeMaisProxima();
+				double anguloRad = Math.toRadians(parede.getAngulo());
+				double xParede = getX() + Math.sin(anguloRad) * parede.getDistancia();
+				double yParede = getY() + Math.cos(anguloRad) * parede.getDistancia();
+				boolean chegou = moverAte(xParede, yParede) < 20;
+				if (chegou == true) {
+					indoPraParede = false;
+				}
+			} else if (rInimigo.detectarRoboAlisson() && !indoPraParede) {
+				double margemSegura = getSentryBorderSize() + 30;
+				double largura = arena.larguraArena();
+				double altura = arena.alturaArena();
+				Point2D.Double[] cantos = new Point2D.Double[] {
+						new Point2D.Double(margemSegura, margemSegura),
+						new Point2D.Double(largura - margemSegura, margemSegura),
+						new Point2D.Double(largura - margemSegura, altura - margemSegura),
+						new Point2D.Double(margemSegura, altura - margemSegura),
+				};
+				Point2D.Double destDouble = cantos[canto_atual];
+				double distancia = moverAte(destDouble.x, destDouble.y);
+
+				if (distancia < 25) {
+					canto_atual = (canto_atual + 1) % 4;
+
+					// estrategias
+				} else {
+					InfoInimigo alvo = rInimigo.getInimigoMaisProximo();
 					estrategiaMovimento.executar(this, alvo);
 					estrategiaMira.executar(this, alvo);
 				}
 			}
-			if (rInimigo.detectarRoboAlisson()) {
-				double largura = arena.larguraArena();
-				double altura = arena.alturaArena();
-				InfoParede parede = arena.paredeMaisProxima();
-				double anguloRelativo = Utils.normalRelativeAngleDegrees(parede.getAngulo() - getHeading());
-				setTurnRight(anguloRelativo);
-				setAhead(parede.getDistancia());
-				Point2D.Double[] cantos = new Point2D.Double[] {
-						new Point2D.Double(30, 30),
-						new Point2D.Double(largura - 30, 30),
-						new Point2D.Double(largura - 30, altura - 30),
-						new Point2D.Double(30, altura - 30),
-				};
-				Point2D.Double destDouble = cantos[canto_atual];
-				double deltaX = destDouble.x - getX();
-				double deltaY = destDouble.y - getY();
-				double distancia = Math.hypot(deltaX, deltaY);
-
-				if (distancia < 25) {
-					canto_atual = (canto_atual + 1) % 4;
-				} else {
-					double anguloAteDestino = Math.toDegrees(Math.atan2(deltaX, deltaY));
-					double anguloRelativo_ = Utils.normalRelativeAngleDegrees(anguloAteDestino - getHeading());
-					setTurnRight(anguloRelativo_);
-					setAhead(distancia);
-				}
-			}
-
 			execute();
 		}
+	}
+
+	private double moverAte(double destinoX, double destinoY) {
+		double deltaX = destinoX - getX();
+		double deltaY = destinoY - getY();
+		double distancia = Math.hypot(deltaX, deltaY);
+		double anguloAteDestino = Math.toDegrees(Math.atan2(deltaX, deltaY));
+		double anguloRelativo = Utils.normalRelativeAngleDegrees(anguloAteDestino - getHeading());
+
+		setTurnRight(anguloRelativo);
+		setAhead(distancia);
+		return distancia;
 	}
 
 	public void onScannedRobot(ScannedRobotEvent e) {
