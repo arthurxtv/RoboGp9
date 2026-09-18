@@ -10,6 +10,8 @@ public class RoboTeste extends AdvancedRobot {
 	ZonaBorderGuard zona;
 	int canto_atual = 0;
 	boolean indoPraParede = true;
+	boolean voltaCompleta = false;
+	int quantidade = 0;
 
 	EstrategiaMovimento estrategiaMovimento = new MovimentoOrbital();
 	EstrategiaMira estrategiaMira = new MiraRadarTravado();
@@ -34,7 +36,7 @@ public class RoboTeste extends AdvancedRobot {
 				if (chegou == true) {
 					indoPraParede = false;
 				}
-			} else if (rInimigo.detectarRoboAlisson() && !indoPraParede) {
+			} else if (rInimigo.detectarRoboAlisson() && !indoPraParede && !voltaCompleta) {
 				double margemSegura = getSentryBorderSize() + 30;
 				double largura = arena.larguraArena();
 				double altura = arena.alturaArena();
@@ -49,16 +51,26 @@ public class RoboTeste extends AdvancedRobot {
 
 				if (distancia < 25) {
 					canto_atual = (canto_atual + 1) % 4;
+					quantidade++;
+					if (quantidade == 4) {
+						voltaCompleta = true;
+					}
+				}
+			} else if (rInimigo.detectarRoboAlisson() && !indoPraParede && voltaCompleta) {
+				moverAte(arena.centroArena().getX(), arena.centroArena().getY());
+			}
 
-					// estrategias
-				} else {
-					InfoInimigo alvo = rInimigo.getInimigoMaisProximo();
+			// estrategias
+			else {
+				InfoInimigo alvo = rInimigo.getInimigoMaisProximo();
+				if (alvo != null) {
 					estrategiaMovimento.executar(this, alvo);
 					estrategiaMira.executar(this, alvo);
 				}
 			}
 			execute();
 		}
+
 	}
 
 	private double moverAte(double destinoX, double destinoY) {
