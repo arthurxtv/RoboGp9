@@ -58,7 +58,15 @@ public class RoboTeste extends AdvancedRobot {
 				}
 			} else if (rInimigo.detectarRoboAlisson() && !indoPraParede && voltaCompleta) {
 				moverAte(arena.centroArena().getX(), arena.centroArena().getY());
-				InfoInimigo detectouAlisson = rInimigo.getInimigo("lp2.alisson");
+				InfoInimigo detectouAlisson = rInimigo.getInimigo("lp2.alisson*");
+				if (detectouAlisson != null) {
+					double deltaX_ = detectouAlisson.getX() - getX();
+					double deltaY_ = detectouAlisson.getY() - getY();
+					double anguloAteDestino_ = Math.toDegrees(Math.atan2(deltaX_, deltaY_));
+					double anguloRelativo_ = Utils.normalRelativeAngleDegrees(anguloAteDestino_ - getGunHeading());
+					setTurnGunRight(anguloRelativo_);
+					fire(1);
+				}
 			}
 
 			// estrategias
