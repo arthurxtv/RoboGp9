@@ -13,19 +13,6 @@ public class ZonaBorderGuard {
         this.tamanhoborda = tamanhoborda;
     }
 
-    public boolean verificar(double x, double y) {
-        if (tamanhoborda == 0) {
-            tamanhoborda = 50;
-        }
-
-        Double limiteEsquerdo = tamanhoborda;
-        Double limiteDireito = arena.larguraArena() - tamanhoborda;
-        Double limiteCima = arena.alturaArena() - tamanhoborda;
-        Double limiteBaixo = tamanhoborda;
-
-        return (x < limiteEsquerdo || x > limiteDireito || y < limiteBaixo || y > limiteCima);
-    }
-
     public boolean verificar(double x, double y, double margemExtra) {
         if (tamanhoborda == 0) {
             tamanhoborda = 50;
@@ -37,34 +24,6 @@ public class ZonaBorderGuard {
         Double limiteBaixo = tamanhoborda + margemExtra;
 
         return (x < limiteEsquerdo || x > limiteDireito || y < limiteBaixo || y > limiteCima);
-    }
-
-    public Point2D.Double posicaoSegura(double x, double y) {
-        if (tamanhoborda == 0) {
-            tamanhoborda = 50;
-        }
-
-        Double limiteEsquerdo = tamanhoborda;
-        Double limiteDireito = arena.larguraArena() - tamanhoborda;
-        Double limiteCima = arena.alturaArena() - tamanhoborda;
-        Double limiteBaixo = tamanhoborda;
-
-        Double posicaoXsegura = x;
-        Double posicaoYsegura = y;
-
-        if (x < limiteEsquerdo) {
-            posicaoXsegura = limiteEsquerdo;
-        } else if (x > limiteDireito) {
-            posicaoXsegura = limiteDireito;
-        }
-
-        if (y < limiteBaixo) {
-            posicaoYsegura = limiteBaixo;
-        } else if (y > limiteCima) {
-            posicaoYsegura = limiteCima;
-        }
-
-        return new Point2D.Double(posicaoXsegura, posicaoYsegura);
     }
 
     public Point2D.Double posicaoSegura(double x, double y, double margemExtra) {
