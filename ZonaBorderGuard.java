@@ -14,30 +14,22 @@ public class ZonaBorderGuard {
     }
 
     public boolean verificar(double x, double y, double margemExtra) {
-        if (tamanhoborda == 0) {
-            tamanhoborda = 50;
-        }
-
-        Double limiteEsquerdo = tamanhoborda + margemExtra;
-        Double limiteDireito = arena.larguraArena() - tamanhoborda - margemExtra;
-        Double limiteCima = arena.alturaArena() - tamanhoborda - margemExtra;
-        Double limiteBaixo = tamanhoborda + margemExtra;
+        double limiteEsquerdo = tamanhoborda + margemExtra;
+        double limiteDireito = arena.larguraArena() - tamanhoborda - margemExtra;
+        double limiteCima = arena.alturaArena() - tamanhoborda - margemExtra;
+        double limiteBaixo = tamanhoborda + margemExtra;
 
         return (x < limiteEsquerdo || x > limiteDireito || y < limiteBaixo || y > limiteCima);
     }
 
     public Point2D.Double posicaoSegura(double x, double y, double margemExtra) {
-        if (tamanhoborda == 0) {
-            tamanhoborda = 50;
-        }
+        double limiteEsquerdo = tamanhoborda + margemExtra;
+        double limiteDireito = arena.larguraArena() - tamanhoborda - margemExtra;
+        double limiteCima = arena.alturaArena() - tamanhoborda - margemExtra;
+        double limiteBaixo = tamanhoborda + margemExtra;
 
-        Double limiteEsquerdo = tamanhoborda + margemExtra;
-        Double limiteDireito = arena.larguraArena() - tamanhoborda - margemExtra;
-        Double limiteCima = arena.alturaArena() - tamanhoborda - margemExtra;
-        Double limiteBaixo = tamanhoborda + margemExtra;
-
-        Double posicaoXsegura = x;
-        Double posicaoYsegura = y;
+        double posicaoXsegura = x;
+        double posicaoYsegura = y;
 
         if (x < limiteEsquerdo) {
             posicaoXsegura = limiteEsquerdo;
