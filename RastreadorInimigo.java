@@ -23,11 +23,6 @@ public class RastreadorInimigo {
 
     }
 
-    @Override
-    public String toString() {
-        return "RastreadorInimigo [inimigos=" + inimigos + "]";
-    }
-
     public InfoInimigo getInimigo(String nomeInimigo) {
         InfoInimigo infoInimigo = inimigos.get(nomeInimigo);
         if (infoInimigo == null) {
@@ -46,11 +41,10 @@ public class RastreadorInimigo {
         return inimigoMaisProximo;
     }
 
-    public boolean detectarRoboAlisson(){
-        if(getInimigo("lp2.alisson") != null){
+    public boolean detectarRoboAlisson() {
+        if (getInimigo("lp2.alisson") != null) {
             return true;
-        }
-        else{
+        } else {
             return false;
         }
     }

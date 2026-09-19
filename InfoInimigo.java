@@ -2,17 +2,17 @@ package RoboGp9;
 
 public class InfoInimigo {
     private String nome;
-    private Double distancia;
-    private Double bearing;
-    private Double energia;
-    private Double hearing;
-    private Double x;
-    private Double y;
-    private Double velocidade;
+    private double distancia;
+    private double bearing;
+    private double energia;
+    private double hearing;
+    private double x;
+    private double y;
+    private double velocidade;
     private Long tempo;
 
-    public InfoInimigo(String nome, Double distancia, Double bearing, Double energia, Double hearing, Double x,
-            Double y, Double velocidade, Long tempo) {
+    public InfoInimigo(String nome, double distancia, double bearing, double energia, double hearing, double x,
+            double y, double velocidade, Long tempo) {
         this.nome = nome;
         this.distancia = distancia;
         this.bearing = bearing;
@@ -32,59 +32,59 @@ public class InfoInimigo {
         this.nome = nome;
     }
 
-    public Double getDistancia() {
+    public double getDistancia() {
         return distancia;
     }
 
-    public void setDistancia(Double distancia) {
+    public void setDistancia(double distancia) {
         this.distancia = distancia;
     }
 
-    public Double getBearing() {
+    public double getBearing() {
         return bearing;
     }
 
-    public void setBearing(Double bearing) {
+    public void setBearing(double bearing) {
         this.bearing = bearing;
     }
 
-    public Double getEnergia() {
+    public double getEnergia() {
         return energia;
     }
 
-    public void setEnergia(Double energia) {
+    public void setEnergia(double energia) {
         this.energia = energia;
     }
 
-    public Double getHearing() {
+    public double getHearing() {
         return hearing;
     }
 
-    public void setHearing(Double hearing) {
+    public void setHearing(double hearing) {
         this.hearing = hearing;
     }
 
-    public Double getX() {
+    public double getX() {
         return x;
     }
 
-    public void setX(Double x) {
+    public void setX(double x) {
         this.x = x;
     }
 
-    public Double getY() {
+    public double getY() {
         return y;
     }
 
-    public void setY(Double y) {
+    public void setY(double y) {
         this.y = y;
     }
 
-    public Double getVelocidade() {
+    public double getVelocidade() {
         return velocidade;
     }
 
-    public void setVelocidade(Double velocidade) {
+    public void setVelocidade(double velocidade) {
         this.velocidade = velocidade;
     }
 
@@ -95,12 +95,4 @@ public class InfoInimigo {
     public void setTempo(Long tempo) {
         this.tempo = tempo;
     }
-
-    @Override
-    public String toString() {
-        return "InfoInimigo [nome=" + nome + ", distancia=" + distancia + ", bearing=" + bearing + ", energia="
-                + energia + ", hearing=" + hearing + ", x=" + x + ", y=" + y + ", velocidade=" + velocidade + ", tempo="
-                + tempo + "]";
-    }
-
 }

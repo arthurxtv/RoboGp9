@@ -1,24 +1,19 @@
 package RoboGp9;
 
 public class InfoParede {
-    private Double angulo;
-    private Double distancia;
+    private double angulo;
+    private double distancia;
 
-    public InfoParede(Double angulo, Double distancia) {
+    public InfoParede(double angulo, double distancia) {
         this.angulo = angulo;
         this.distancia = distancia;
     }
 
-    public Double getAngulo() {
+    public double getAngulo() {
         return angulo;
     }
 
-    public Double getDistancia() {
+    public double getDistancia() {
         return distancia;
-    }
-
-    @Override
-    public String toString() {
-        return "InfoParede[ angulo = " +angulo + "distancia = " + distancia + "]";
     }
 }

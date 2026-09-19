@@ -9,19 +9,19 @@ public class Arena {
         this.roboTeste = roboTeste;
     }
 
-    public Double alturaArena() {
-        Double altura = roboTeste.getBattleFieldHeight();
+    public double alturaArena() {
+        double altura = roboTeste.getBattleFieldHeight();
         return altura;
     }
 
-    public Double larguraArena() {
-        Double largura = roboTeste.getBattleFieldWidth();
+    public double larguraArena() {
+        double largura = roboTeste.getBattleFieldWidth();
         return largura;
     }
 
     public Point2D centroArena() {
-        Double centroX = larguraArena() / 2;
-        Double centroY = alturaArena() / 2;
+        double centroX = larguraArena() / 2;
+        double centroY = alturaArena() / 2;
         Point2D.Double Centro = new Point2D.Double(centroX, centroY);
         return Centro;
     }
@@ -51,10 +51,4 @@ public class Arena {
 
         return new InfoParede(angulo, distanciaMinima);
     }
-
-    @Override
-    public String toString() {
-        return "Arena [largura=" + larguraArena() + "altura=" + alturaArena() + "]";
-    }
-
 }

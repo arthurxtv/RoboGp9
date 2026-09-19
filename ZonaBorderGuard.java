@@ -94,9 +94,4 @@ public class ZonaBorderGuard {
 
         return new Point2D.Double(posicaoXsegura, posicaoYsegura);
     }
-
-    @Override
-    public String toString() {
-        return "ZonaBorderGuard [tamanhoborda=" + tamanhoborda + "]";
-    }
 }
