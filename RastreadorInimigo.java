@@ -42,7 +42,7 @@ public class RastreadorInimigo {
     }
 
     public boolean detectarRoboAlisson() {
-        if (getInimigo("lp2.alisson") != null) {
+        if (getInimigo("lp2.alisson*") != null) {
             return true;
         } else {
             return false;
