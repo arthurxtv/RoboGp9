@@ -24,11 +24,7 @@ public class RastreadorInimigo {
     }
 
     public InfoInimigo getInimigo(String nomeInimigo) {
-        InfoInimigo infoInimigo = inimigos.get(nomeInimigo);
-        if (infoInimigo == null) {
-            return null;
-        }
-        return infoInimigo;
+        return inimigos.get(nomeInimigo);
     }
 
     public InfoInimigo getInimigoMaisProximo() {
