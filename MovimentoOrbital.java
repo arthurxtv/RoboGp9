@@ -2,6 +2,12 @@ package RoboGp9;
 
 import robocode.AdvancedRobot;
 
+/*
+ Estrategia de movimento orbital: mantem o robo circulando o inimigo a uma
+ distancia aproximada de 150 pixels, dificultando a mira do adversario ao
+ evitar movimento em linha reta.
+ */
+
 public class MovimentoOrbital implements EstrategiaMovimento {
 
     private static final double DISTANCIA_IDEAL = 150.0;

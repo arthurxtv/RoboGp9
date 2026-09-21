@@ -2,6 +2,13 @@ package RoboGp9;
 
 import robocode.AdvancedRobot;
 
+/*
+ Estrategia de tiro condicionada a distancia do inimigo e a energia do
+ proprio robo. Evita disparos desperdicados em alvos distantes ou quando
+ o robo esta com pouca energia, e ajusta a potencia do disparo conforme
+ a proximidade do alvo (mais potencia de perto, onde a chance de acerto
+ e maior).
+ */
 public class TiroPorDistancia implements EstrategiaTiro {
 
     @Override

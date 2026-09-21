@@ -3,6 +3,12 @@ package RoboGp9;
 import robocode.AdvancedRobot;
 import robocode.util.Utils;
 
+/*
+ Estrategia de mira que trava o radar e o canhao na direcao do inimigo
+ mais proximo, usando o angulo relativo (bearing) para acompanhar o alvo
+ mesmo durante movimentacao.
+ */
+
 public class MiraRadarTravado implements EstrategiaMira {
 
     @Override

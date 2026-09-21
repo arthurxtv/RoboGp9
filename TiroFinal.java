@@ -2,6 +2,11 @@ package RoboGp9;
 
 import robocode.AdvancedRobot;
 
+/*
+ Estrategia de tiro finalizador: aumenta a potencia do disparo quando o
+ inimigo esta com pouca energia (abaixo de 20), funcionando como um "tiro
+ de remate" para acelerar a eliminacao de adversarios ja enfraquecidos.
+ */
 public class TiroFinal implements EstrategiaTiro {
 
     @Override
