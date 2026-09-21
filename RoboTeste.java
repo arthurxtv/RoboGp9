@@ -8,9 +8,7 @@ public class RoboTeste extends AdvancedRobot {
 	RoboGp9.Arena arena = new RoboGp9.Arena(this);
 	RastreadorInimigo rInimigo = new RastreadorInimigo();
 	ZonaBorderGuard zona;
-	int canto_atual = 0;
 	boolean indoPraParede = true;
-	boolean voltaCompleta = false;
 	int quantidade = 0;
 
 	EstrategiaMovimento estrategiaMovimento = new MovimentoOrbital();
@@ -35,31 +33,28 @@ public class RoboTeste extends AdvancedRobot {
 				double anguloRad = Math.toRadians(parede.getAngulo());
 				double xParede = getX() + Math.sin(anguloRad) * parede.getDistancia();
 				double yParede = getY() + Math.cos(anguloRad) * parede.getDistancia();
-				boolean chegou = moverAte(xParede, yParede) < 20;
+				boolean chegou = moverAte(xParede, yParede) < getSentryBorderSize() + 50;
 				if (chegou == true) {
 					indoPraParede = false;
 				}
-			} else if (rInimigo.detectarRoboAlisson() && !indoPraParede && !voltaCompleta) {
+			} else if (rInimigo.detectarRoboAlisson() && !indoPraParede && quantidade < 4) {
 				double margemSegura = getSentryBorderSize() + 30;
 				double largura = arena.larguraArena();
-				double altura = arena.alturaArena();
-				Point2D.Double[] cantos = new Point2D.Double[] {
-						new Point2D.Double(margemSegura, margemSegura),
-						new Point2D.Double(largura - margemSegura, margemSegura),
-						new Point2D.Double(largura - margemSegura, altura - margemSegura),
-						new Point2D.Double(margemSegura, altura - margemSegura),
-				};
-				Point2D.Double destDouble = cantos[canto_atual];
-				double distancia = moverAte(destDouble.x, destDouble.y);
+				double cantox = margemSegura;
+				double cantoy = margemSegura;
 
-				if (distancia < 25) {
-					canto_atual = (canto_atual + 1) % 4;
-					quantidade++;
-					if (quantidade == 4) {
-						voltaCompleta = true;
-					}
+				if (quantidade % 3 > 0) {
+					cantox = largura - margemSegura;
 				}
-			} else if (rInimigo.detectarRoboAlisson() && !indoPraParede && voltaCompleta) {
+
+				if (quantidade > 1) {
+					cantoy = arena.alturaArena() - margemSegura;
+				}
+
+				if (moverAte(cantox, cantoy) < 25) {
+					quantidade++;
+				}
+			} else if (rInimigo.detectarRoboAlisson() && !indoPraParede && quantidade > 3) {
 				moverAte(arena.centroArena().getX(), arena.centroArena().getY());
 				InfoInimigo detectouAlisson = rInimigo.getInimigo("lp2.alisson*");
 				if (detectouAlisson != null) {
