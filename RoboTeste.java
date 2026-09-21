@@ -16,6 +16,9 @@ public class RoboTeste extends AdvancedRobot {
 	EstrategiaMovimento estrategiaMovimento = new MovimentoOrbital();
 	EstrategiaMira estrategiaMira = new MiraRadarTravado();
 
+	TesteBatalhas registro = new TesteBatalhas();
+	String nomeEstrategiaAtual = "MovimentoOrbital+MiraDoRadarTravada";
+
 	public void run() {
 
 		zona = new ZonaBorderGuard(this, arena, getSentryBorderSize());
@@ -105,5 +108,15 @@ public class RoboTeste extends AdvancedRobot {
 
 	public void onHitWall(HitWallEvent e) {
 		setBack(20);
+	}
+
+	public void onWin(WinEvent e) {
+    registro.registrar(nomeEstrategiaAtual, true, getEnergy());
+    registro.imprimirResumo(nomeEstrategiaAtual);
+	}
+
+	public void onDeath(DeathEvent e) {
+		registro.registrar(nomeEstrategiaAtual, false, 0);
+		registro.imprimirResumo(nomeEstrategiaAtual);
 	}
 }
