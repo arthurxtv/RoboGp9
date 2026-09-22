@@ -1,5 +1,9 @@
 package RoboGp9;
 
+//aqui vão só ser pegos as informações dos inimigos rastreados pelo radar do robô
+//como por exemplo nome, distancia, o bearing que seria o angulo relativo até o alvo
+// o heading que é a direção para onde o robo aponta, fora isso também tem
+// energia, x, y, velocidade e tempo
 public class InfoInimigo {
     private String nome;
     private double distancia;

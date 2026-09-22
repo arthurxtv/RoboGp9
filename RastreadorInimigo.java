@@ -5,10 +5,18 @@ import java.util.Map;
 import robocode.AdvancedRobot;
 import robocode.ScannedRobotEvent;
 
+//a classe para rastrear o inimigo basicamente devolve informações sobre o inimigo
+// e também detecta qual inimigo está mais próxima, também retorna se detectou o robo alisson
 public class RastreadorInimigo {
     private Map<String, InfoInimigo> inimigos = new HashMap<>();
 
     public void atualizar(ScannedRobotEvent e, AdvancedRobot meuRobot) {
+        // aqui nesse método foi decidido usar hashMap por causa da sua facilidade de
+        // gerenciamento
+        // principalmente porque com ele se evita duplicar o mesmo robo, nesses casos o
+        // robo antigo é substituido pelo novo,
+        // com isso a cada robô que ia sendo scaneado ele ia sendo acrescentado no
+        // hashmap
         double x = meuRobot.getX();
         double y = meuRobot.getY();
         double distancia_inimigo = e.getDistance();
@@ -27,6 +35,11 @@ public class RastreadorInimigo {
         return inimigos.get(nomeInimigo);
     }
 
+    // método para pegar o inimigo mais proximo percorrendo os valores do hashMap
+    // e comparando qual é a menor distância, no primeiro caso desse if
+    // é comparado se o inimigoMaisProximo é null, que em um primeiro caso vai ser,
+    // mas depois nas outras iterações não vai mais ser, e aí vai entrar a segunda
+    // comparação
     public InfoInimigo getInimigoMaisProximo() {
         InfoInimigo inimigoMaisProximo = null;
         for (InfoInimigo ini : inimigos.values()) {
