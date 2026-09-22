@@ -42,7 +42,6 @@ public class Arena {
         double vertical = Math.min(y, cima);
 
         double distanciaMinima = Math.min(horizontal, vertical);
-        System.out.println(distanciaMinima);
 
         // aqui foram feitos diversos testes para ir verificando se o a distancia
         // minima estava pra cima,baixo,direita ou esquerda
