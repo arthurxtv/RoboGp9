@@ -1,5 +1,6 @@
 package RoboGp9;
 
+//informações da parede, como angulo e distancia de uma certa parede
 public class InfoParede {
     private double angulo;
     private double distancia;
