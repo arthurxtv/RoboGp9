@@ -42,9 +42,21 @@ public class RoboTeste extends AdvancedRobot {
 		setBack(20);
 	}
 
+	private boolean fugirDaZona() {
+		if (!zona.verificar(getX(), getY(), 30)) {
+			return false;
+		}
+		Point2D.Double destino = zona.posicaoSegura(getX(), getY(), 30);
+		MovimentoU.moverAte(this, destino.x, destino.y);
+		return true;
+	}
+
 	class EstadoReconhecimento implements Estado {
 		@Override
 		public void executar() {
+			if (fugirDaZona()) {
+				return;
+			}
 			InfoInimigo alvo = rInimigo.getInimigoMaisProximo();
 			if (alvo != null) {
 				estrategiaMovimento.executar(RoboTeste.this, alvo);
@@ -54,116 +66,68 @@ public class RoboTeste extends AdvancedRobot {
 
 		@Override
 		public Estado proximoEstado() {
-			if (zona.verificar(getX(), getY(), 30)) {
-				return new EstadoSairZonaProtegida(this);
-			}
 			if (rInimigo.detectarRoboAlisson()) {
-				return new EstadoIrParaParede();
+				return new EstadoEtapa1();
 			}
 			return this;
 		}
 	}
 
-	class EstadoSairZonaProtegida implements Estado {
-		private Estado estadoAnterior;
-
-		public EstadoSairZonaProtegida(Estado estadoAnterior) {
-			this.estadoAnterior = estadoAnterior;
-		}
-
-		@Override
-		public void executar() {
-			Point2D.Double destino = zona.posicaoSegura(getX(), getY(), 30);
-			MovimentoU.moverAte(RoboTeste.this, destino.x, destino.y);
-		}
-
-		@Override
-		public Estado proximoEstado() {
-			if (zona.verificar(getX(), getY(), 30)) {
-				return this;
-			}
-			return estadoAnterior;
-		}
-	}
-
-	class EstadoIrParaParede implements Estado {
-		private double distanciaAteParede;
-
-		@Override
-		public void executar() {
-			InfoParede parede = arena.paredeMaisProxima();
-			double anguloRad = Math.toRadians(parede.getAngulo());
-			double xParede = getX() + Math.sin(anguloRad) * parede.getDistancia();
-			double yParede = getY() + Math.cos(anguloRad) * parede.getDistancia();
-			distanciaAteParede = MovimentoU.moverAte(RoboTeste.this, xParede, yParede);
-		}
-
-		@Override
-		public Estado proximoEstado() {
-			if (zona.verificar(getX(), getY(), 30)) {
-				return new EstadoSairZonaProtegida(this);
-			}
-			if (distanciaAteParede < sentryBorderSize + 50) {
-				return new EstadoPatrulharCantos();
-			}
-			return this;
-		}
-	}
-
-	class EstadoPatrulharCantos implements Estado {
+	class EstadoEtapa1 implements Estado {
+		private static final int PAREDE = 0;
+		private static final int PATRULHA = 1;
+		private static final int ATAQUE = 2;
+		private int fase = PAREDE;
 		private int quantidade = 0;
 
 		@Override
 		public void executar() {
-			double margemSegura = sentryBorderSize + 30;
-			double largura = arena.larguraArena();
-			double cantoX = margemSegura;
-			double cantoY = margemSegura;
-
-			if (quantidade % 3 > 0) {
-				cantoX = largura - margemSegura;
+			if (fugirDaZona()) {
+				return;
 			}
-			if (quantidade > 1) {
-				cantoY = arena.alturaArena() - margemSegura;
-			}
+			if (fase == PAREDE) {
+				InfoParede parede = arena.paredeMaisProxima();
+				double anguloRad = Math.toRadians(parede.getAngulo());
+				double xParede = getX() + Math.sin(anguloRad) * parede.getDistancia();
+				double yParede = getY() + Math.cos(anguloRad) * parede.getDistancia();
+				if (MovimentoU.moverAte(RoboTeste.this, xParede, yParede) < sentryBorderSize + 50) {
+					fase = PATRULHA;
+				}
+			} else if (fase == PATRULHA) {
+				double margemSegura = sentryBorderSize + 30;
+				double largura = arena.larguraArena();
+				double cantoX = margemSegura;
+				double cantoY = margemSegura;
 
-			if (MovimentoU.moverAte(RoboTeste.this, cantoX, cantoY) < 25) {
-				quantidade++;
+				if (quantidade % 3 > 0) {
+					cantoX = largura - margemSegura;
+				}
+				if (quantidade > 1) {
+					cantoY = arena.alturaArena() - margemSegura;
+				}
+
+				if (MovimentoU.moverAte(RoboTeste.this, cantoX, cantoY) < 25) {
+					quantidade++;
+				}
+				if (quantidade > 3) {
+					fase = ATAQUE;
+				}
+			} else {
+				MovimentoU.moverAte(RoboTeste.this, arena.centroArena().getX(), arena.centroArena().getY());
+				InfoInimigo alisson = rInimigo.getInimigo("lp2.alisson*");
+				if (alisson != null) {
+					double deltaX = alisson.getX() - getX();
+					double deltaY = alisson.getY() - getY();
+					double anguloAteAlvo = Math.toDegrees(Math.atan2(deltaX, deltaY));
+					double anguloRelativo = Utils.normalRelativeAngleDegrees(anguloAteAlvo - getGunHeading());
+					setTurnGunRight(anguloRelativo);
+					fire(1);
+				}
 			}
 		}
 
 		@Override
 		public Estado proximoEstado() {
-			if (zona.verificar(getX(), getY(), 30)) {
-				return new EstadoSairZonaProtegida(this);
-			}
-			if (quantidade > 3) {
-				return new EstadoAtacarAlisson();
-			}
-			return this;
-		}
-	}
-
-	class EstadoAtacarAlisson implements Estado {
-		@Override
-		public void executar() {
-			MovimentoU.moverAte(RoboTeste.this, arena.centroArena().getX(), arena.centroArena().getY());
-			InfoInimigo alisson = rInimigo.getInimigo("lp2.alisson*");
-			if (alisson != null) {
-				double deltaX = alisson.getX() - getX();
-				double deltaY = alisson.getY() - getY();
-				double anguloAteAlvo = Math.toDegrees(Math.atan2(deltaX, deltaY));
-				double anguloRelativo = Utils.normalRelativeAngleDegrees(anguloAteAlvo - getGunHeading());
-				setTurnGunRight(anguloRelativo);
-				fire(1);
-			}
-		}
-
-		@Override
-		public Estado proximoEstado() {
-			if (zona.verificar(getX(), getY(), 30)) {
-				return new EstadoSairZonaProtegida(this);
-			}
 			return this;
 		}
 	}
