@@ -2,13 +2,15 @@ package RoboGp9;
 
 import java.awt.geom.Point2D;
 
+import robocode.AdvancedRobot;
+
 //aqui foi feito a parte do código que cuida somente da arena do jogo, 
 // contendo informações sobre ela como a sua altura, largura e centro
 
 public class Arena {
-    RoboGp9 roboTeste;
+    AdvancedRobot roboTeste;
 
-    public Arena(RoboGp9 roboTeste) {
+    public Arena(AdvancedRobot roboTeste) {
         this.roboTeste = roboTeste;
     }
 
@@ -54,7 +56,11 @@ public class Arena {
         } else if (distanciaMinima == y) {
             angulo = 180.00;
             // se não for nenhum dos casos é 0 graus que quer dizer para cima
+        } else {
+            angulo = 0.00;
         }
+        System.out.println("x=" + x + " direita=" + direita + " y=" + y + " cima=" + cima + " min=" + distanciaMinima
+                + " angulo=" + angulo);
         return new InfoParede(angulo, distanciaMinima);
     }
 }
