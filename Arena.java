@@ -6,9 +6,9 @@ import java.awt.geom.Point2D;
 // contendo informações sobre ela como a sua altura, largura e centro
 
 public class Arena {
-    RoboTeste roboTeste;
+    RoboGp9 roboTeste;
 
-    public Arena(RoboTeste roboTeste) {
+    public Arena(RoboGp9 roboTeste) {
         this.roboTeste = roboTeste;
     }
 

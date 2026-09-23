@@ -3,7 +3,7 @@ package RoboGp9;
 import java.awt.geom.Point2D;
 import robocode.*;
 
-public class RoboTeste extends AdvancedRobot {
+public class RoboGp9 extends AdvancedRobot {
 	Arena arena;
 	RastreadorInimigo rInimigo = new RastreadorInimigo();
 	ZonaBorderGuard zona;
@@ -51,8 +51,8 @@ public class RoboTeste extends AdvancedRobot {
 			}
 			InfoInimigo alvo = rInimigo.getInimigoMaisProximo();
 			if (alvo != null) {
-				estrategiaMovimento.executar(RoboTeste.this, alvo);
-				estrategiaMira.executar(RoboTeste.this, alvo);
+				estrategiaMovimento.executar(RoboGp9.this, alvo);
+				estrategiaMira.executar(RoboGp9.this, alvo);
 			}
 		}
 
@@ -83,7 +83,7 @@ public class RoboTeste extends AdvancedRobot {
 					yParede = getY() + Math.cos(anguloRad) * parede.getDistancia();
 					paredeDefinida = true;
 				}
-				if (MovimentoU.moverAte(RoboTeste.this, xParede, yParede) < sentryBorderSize + 80) {
+				if (MovimentoU.moverAte(RoboGp9.this, xParede, yParede) < sentryBorderSize + 80) {
 					fase = PATRULHA;
 				}
 			} else if (fase == PATRULHA) {
@@ -99,7 +99,7 @@ public class RoboTeste extends AdvancedRobot {
 					cantoY = arena.alturaArena() - margemSegura;
 				}
 
-				if (MovimentoU.moverAte(RoboTeste.this, cantoX, cantoY) < 25) {
+				if (MovimentoU.moverAte(RoboGp9.this, cantoX, cantoY) < 25) {
 					quantidade++;
 				}
 				if (quantidade > 3) {
@@ -109,11 +109,11 @@ public class RoboTeste extends AdvancedRobot {
 				if (fugirDaZona()) {
 					return;
 				}
-				MovimentoU.moverAte(RoboTeste.this, arena.centroArena().getX(), arena.centroArena().getY());
+				MovimentoU.moverAte(RoboGp9.this, arena.centroArena().getX(), arena.centroArena().getY());
 				InfoInimigo alisson = rInimigo.getInimigo("lp2.alisson*");
 
 				if (alisson != null) {
-					estrategiaMira.executar(RoboTeste.this, alisson);
+					estrategiaMira.executar(RoboGp9.this, alisson);
 				}
 			}
 		}
