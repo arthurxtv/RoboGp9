@@ -24,10 +24,8 @@ public class RastreadorInimigo {
         double x_inimigo = x + Math.sin(angulo) * distancia_inimigo;
         double y_inimigo = y + Math.cos(angulo) * distancia_inimigo;
 
-        InfoInimigo inimigo = new InfoInimigo(e.getName(), e.getDistance(), e.getBearing(), e.getEnergy(),
-                e.getHeading(), x_inimigo, y_inimigo, e.getVelocity(), e.getTime());
-
-        inimigos.put(inimigo.getNome(), inimigo);
+        InfoInimigo inimigo = new InfoInimigo(e.getDistance(), e.getBearing(),x_inimigo, y_inimigo);
+        inimigos.put(e.getName(), inimigo);
 
     }
 

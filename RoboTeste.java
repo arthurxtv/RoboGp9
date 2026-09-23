@@ -17,10 +17,9 @@ public class RoboTeste extends AdvancedRobot {
 	public void run() {
 		arena = new Arena(this);
 		sentryBorderSize = getSentryBorderSize();
-		zona = new ZonaBorderGuard(this, arena, sentryBorderSize);
+		zona = new ZonaBorderGuard(arena, sentryBorderSize);
 
-		Estado estadoInicial = new EstadoReconhecimento();
-		gerenciador = new GerenciadorEstados(estadoInicial);
+		gerenciador = new GerenciadorEstados(new EstadoReconhecimento());
 
 		while (true) {
 			setTurnRadarRight(360);
@@ -30,12 +29,7 @@ public class RoboTeste extends AdvancedRobot {
 	}
 
 	public void onScannedRobot(ScannedRobotEvent e) {
-		rInimigo.atualizar(e, this);
-		fire(1);
-	}
-
-	public void onHitByBullet(HitByBulletEvent e) {
-		back(10);
+    	rInimigo.atualizar(e, this);
 	}
 
 	public void onHitWall(HitWallEvent e) {
@@ -116,12 +110,9 @@ public class RoboTeste extends AdvancedRobot {
 				MovimentoU.moverAte(RoboTeste.this, arena.centroArena().getX(), arena.centroArena().getY());
 				InfoInimigo alisson = rInimigo.getInimigo("lp2.alisson*");
 				if (alisson != null) {
-					double deltaX = alisson.getX() - getX();
-					double deltaY = alisson.getY() - getY();
-					double anguloAteAlvo = Math.toDegrees(Math.atan2(deltaX, deltaY));
-					double anguloRelativo = Utils.normalRelativeAngleDegrees(anguloAteAlvo - getGunHeading());
-					setTurnGunRight(anguloRelativo);
-					fire(1);
+
+					estrategiaMira.executar(RoboTeste.this, alisson);
+
 				}
 			}
 		}

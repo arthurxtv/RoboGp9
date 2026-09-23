@@ -9,13 +9,6 @@ public class GerenciadorEstados {
 
     public void atualizar() {
         estadoAtual.executar();
-        Estado proximo = estadoAtual.proximoEstado();
-        if (proximo != null && proximo != estadoAtual) {
-            estadoAtual = proximo;
-        }
-    }
-
-    public Estado getEstadoAtual() {
-        return estadoAtual;
+        estadoAtual = estadoAtual.proximoEstado();
     }
 }

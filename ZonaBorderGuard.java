@@ -3,12 +3,10 @@ package RoboGp9;
 import java.awt.geom.Point2D;
 
 public class ZonaBorderGuard {
-    private RoboTeste roboTeste;
     private Arena arena;
     private double tamanhoborda;
 
-    public ZonaBorderGuard(RoboTeste roboTeste, Arena arena, double tamanhoborda) {
-        this.roboTeste = roboTeste;
+    public ZonaBorderGuard(Arena arena, double tamanhoborda) {
         this.arena = arena;
         this.tamanhoborda = tamanhoborda;
     }
