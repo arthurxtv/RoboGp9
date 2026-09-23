@@ -21,8 +21,8 @@ public class RoboGp9 extends AdvancedRobot {
 		gerenciador = new GerenciadorEstados(new EstadoReconhecimento());
 
 		while (true) {
-			setTurnRadarRight(360);
 			gerenciador.atualizar();
+			setTurnRadarRight(360);
 			execute();
 		}
 	}
