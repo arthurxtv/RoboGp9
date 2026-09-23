@@ -24,7 +24,7 @@ public class RastreadorInimigo {
         double x_inimigo = x + Math.sin(angulo) * distancia_inimigo;
         double y_inimigo = y + Math.cos(angulo) * distancia_inimigo;
 
-        InfoInimigo inimigo = new InfoInimigo(e.getDistance(), e.getBearing(),x_inimigo, y_inimigo);
+        InfoInimigo inimigo = new InfoInimigo(e.getDistance(), e.getBearing(), x_inimigo, y_inimigo);
         inimigos.put(e.getName(), inimigo);
 
     }
@@ -49,10 +49,6 @@ public class RastreadorInimigo {
     }
 
     public boolean detectarRoboAlisson() {
-        if (getInimigo("lp2.alisson*") != null) {
-            return true;
-        } else {
-            return false;
-        }
+        return getInimigo("lp2.alisson*") != null;
     }
 }

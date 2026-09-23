@@ -2,7 +2,6 @@ package RoboGp9;
 
 import java.awt.geom.Point2D;
 import robocode.*;
-import robocode.util.Utils;
 
 public class RoboTeste extends AdvancedRobot {
 	Arena arena;
@@ -29,7 +28,7 @@ public class RoboTeste extends AdvancedRobot {
 	}
 
 	public void onScannedRobot(ScannedRobotEvent e) {
-    	rInimigo.atualizar(e, this);
+		rInimigo.atualizar(e, this);
 	}
 
 	public void onHitWall(HitWallEvent e) {
@@ -46,7 +45,6 @@ public class RoboTeste extends AdvancedRobot {
 	}
 
 	class EstadoReconhecimento implements Estado {
-		@Override
 		public void executar() {
 			if (fugirDaZona()) {
 				return;
@@ -58,7 +56,6 @@ public class RoboTeste extends AdvancedRobot {
 			}
 		}
 
-		@Override
 		public Estado proximoEstado() {
 			if (rInimigo.detectarRoboAlisson()) {
 				return new EstadoEtapa1();
@@ -73,22 +70,24 @@ public class RoboTeste extends AdvancedRobot {
 		private static final int ATAQUE = 2;
 		private int fase = PAREDE;
 		private int quantidade = 0;
+		private double xParede;
+		private double yParede;
+		private boolean paredeDefinida = false;
 
-		@Override
 		public void executar() {
-			if (fugirDaZona()) {
-				return;
-			}
 			if (fase == PAREDE) {
-				InfoParede parede = arena.paredeMaisProxima();
-				double anguloRad = Math.toRadians(parede.getAngulo());
-				double xParede = getX() + Math.sin(anguloRad) * parede.getDistancia();
-				double yParede = getY() + Math.cos(anguloRad) * parede.getDistancia();
-				if (MovimentoU.moverAte(RoboTeste.this, xParede, yParede) < sentryBorderSize + 50) {
+				if (!paredeDefinida) {
+					InfoParede parede = arena.paredeMaisProxima();
+					double anguloRad = Math.toRadians(parede.getAngulo());
+					xParede = getX() + Math.sin(anguloRad) * parede.getDistancia();
+					yParede = getY() + Math.cos(anguloRad) * parede.getDistancia();
+					paredeDefinida = true;
+				}
+				if (MovimentoU.moverAte(RoboTeste.this, xParede, yParede) < sentryBorderSize + 80) {
 					fase = PATRULHA;
 				}
 			} else if (fase == PATRULHA) {
-				double margemSegura = sentryBorderSize + 30;
+				double margemSegura = sentryBorderSize + 70;
 				double largura = arena.larguraArena();
 				double cantoX = margemSegura;
 				double cantoY = margemSegura;
@@ -107,17 +106,18 @@ public class RoboTeste extends AdvancedRobot {
 					fase = ATAQUE;
 				}
 			} else {
+				if (fugirDaZona()) {
+					return;
+				}
 				MovimentoU.moverAte(RoboTeste.this, arena.centroArena().getX(), arena.centroArena().getY());
 				InfoInimigo alisson = rInimigo.getInimigo("lp2.alisson*");
+
 				if (alisson != null) {
-
 					estrategiaMira.executar(RoboTeste.this, alisson);
-
 				}
 			}
 		}
 
-		@Override
 		public Estado proximoEstado() {
 			return this;
 		}

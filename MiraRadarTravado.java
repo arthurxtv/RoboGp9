@@ -20,7 +20,7 @@ public class MiraRadarTravado implements EstrategiaMira {
         robo.setTurnRadarRight(giroRadar * 2);
 
         if (Math.abs(giroCanhao) < 5) {
-            robo.fire(1);
+            robo.setFire(1);
         }
     }
 }
