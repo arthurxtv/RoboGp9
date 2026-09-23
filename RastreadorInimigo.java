@@ -17,14 +17,7 @@ public class RastreadorInimigo {
         // robo antigo é substituido pelo novo,
         // com isso a cada robô que ia sendo scaneado ele ia sendo acrescentado no
         // hashmap
-        double x = meuRobot.getX();
-        double y = meuRobot.getY();
-        double distancia_inimigo = e.getDistance();
-        double angulo = Math.toRadians(meuRobot.getHeading() + e.getBearing());
-        double x_inimigo = x + Math.sin(angulo) * distancia_inimigo;
-        double y_inimigo = y + Math.cos(angulo) * distancia_inimigo;
-
-        InfoInimigo inimigo = new InfoInimigo(e.getDistance(), e.getBearing(), x_inimigo, y_inimigo);
+        InfoInimigo inimigo = new InfoInimigo(e.getDistance(), e.getBearing());
         inimigos.put(e.getName(), inimigo);
 
     }

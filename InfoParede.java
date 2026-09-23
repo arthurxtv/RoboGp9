@@ -17,4 +17,5 @@ public class InfoParede {
     public double getDistancia() {
         return distancia;
     }
+    
 }

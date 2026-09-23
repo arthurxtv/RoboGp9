@@ -17,8 +17,8 @@ public class Arena {
     }
 
     public double larguraArena() {
-        double largura = roboTeste.getBattleFieldWidth();
-        return largura;
+        return roboTeste.getBattleFieldWidth();
+
     }
 
     public Point2D centroArena() {

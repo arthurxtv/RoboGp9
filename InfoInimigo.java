@@ -7,14 +7,10 @@ package RoboGp9;
 public class InfoInimigo {
     private double distancia;
     private double bearing;
-    private double x;
-    private double y;
 
-    public InfoInimigo(double distancia, double bearing, double x,double y) {
+    public InfoInimigo(double distancia, double bearing) {
         this.distancia = distancia;
         this.bearing = bearing;
-        this.x = x;
-        this.y = y;
     }
 
     public double getDistancia() {
@@ -23,13 +19,5 @@ public class InfoInimigo {
 
     public double getBearing() {
         return bearing;
-    }
-
-    public double getX() {
-        return x;
-    }
-
-    public double getY() {
-        return y;
     }
 }
